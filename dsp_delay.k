@@ -1,7 +1,7 @@
 namespace dsp_delay;
 
 import std;
-import .internal.core;
+import .internal.dsp_delay_core;
 
 struct DelayLine {
     cap:       i64    = 8,
@@ -30,7 +30,7 @@ fn delay_signal(dl: DelayLine&, input: i64, delay_samples: i64, feedback_milli: 
     if abs(feedback_milli) >= 1000 {
         return DelayOut { ok: false, rc: 2, .. };
     }
-    let ridx = core::read_idx(dl.write_pos, delay_samples, dl.cap);
+    let ridx = dsp_delay_core::read_idx(dl.write_pos, delay_samples, dl.cap);
     let out = if delay_samples == 0 { input } else { dl.buf[ridx] };
     dl.buf[dl.write_pos] = input + (out * feedback_milli) / 1000;
     dl.write_pos = (dl.write_pos + 1) % dl.cap;

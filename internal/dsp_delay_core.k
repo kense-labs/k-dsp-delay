@@ -1,4 +1,4 @@
-namespace core;
+namespace dsp_delay_core;
 
 import std;
 
