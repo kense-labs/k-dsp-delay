@@ -1,6 +1,6 @@
 # k-dsp-delay
 
-K1572 · 延迟线 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1572 · 延迟线 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 环形延迟线处理器，按精确样本延迟读出历史信号并以稳定反馈系数(|fb|<1000)写回环形槽位。
 
@@ -11,7 +11,7 @@ K1572 · 延迟线 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import dsp_delay;`：
 
 ```sh
-k add kense-labs/k-dsp-delay --version "^0.1.0"
+k add kense-labs/k-dsp-delay --version "^0.1.1"
 k lock
 k audit
 ```
